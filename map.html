@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Карта ареалов – Красная книга растений</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .page-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin: 2rem 0 1rem;
+            color: #e0d6b0;
+        }
+        .regions-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+        .region-card {
+            background: #0e1a0e;
+            border-radius: 28px;
+            padding: 1.5rem;
+            width: 250px;
+            text-align: center;
+            cursor: pointer;
+            transition: background 0.3s ease, border-color 0.3s ease;
+            border: 1px solid rgba(194,106,66,0.3);
+        }
+        .region-card:hover {
+            background: #1a2a1a;
+            border-color: #c26a42;
+        }
+        .region-image {
+            width: 100%;
+            max-width: 180px;
+            height: auto;
+            margin-bottom: 1rem;
+            border-radius: 50%;
+            transition: filter 0.2s;
+        }
+        .region-card h3 {
+            color: #c26a42;
+            margin-bottom: 0.5rem;
+        }
+        .info-panel {
+            background: #0e1a0e;
+            border-radius: 28px;
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 900px;
+            border-left: 6px solid #c26a42;
+            transition: all 0.3s ease;
+        }
+        .info-panel h3 {
+            color: #c26a42;
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .info-panel .plant-img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 20px;
+            margin: 1rem 0;
+            border: 1px solid #c26a42;
+        }
+        .info-panel p {
+            line-height: 1.5;
+            color: #d4e2d4;
+        }
+        .info-panel.visible {
+            animation: fadeSlideUp 0.4s ease-out;
+        }
+        @keyframes fadeSlideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @media (max-width: 768px) {
+            .page-title { font-size: 1.8rem; }
+            .region-card { width: 200px; }
+        }
+    </style>
+</head>
+<body>
+    <header class="site-header">
+        <div class="logo">
+            <span class="logo-icon">🌿</span>
+            <span class="logo-text">КРАСНАЯ КНИГА</span>
+        </div>
+        <nav class="main-nav">
+            <a href="main.html" class="nav-link">Главная</a>
+            <a href="map.html" class="nav-link active">Карта ареалов</a>
+            <a href="catalog.html" class="nav-link">Каталог видов</a>
+            <a href="request.html" class="nav-link">Сообщить о виде</a>
+            <a href="about.html" class="nav-link">О проекте</a>
+        </nav>
+        <button class="mobile-menu-toggle" aria-label="Меню">☰</button>
+    </header>
+
+    <main>
+        <h1 class="page-title">Выберите континент на карте</h1>
+        <div class="regions-grid">
+            <!-- Северная Америка -->
+            <div class="region-card" data-plant="franklinia">
+                <img src="north-america.png" alt="Северная Америка" class="region-image" style="filter: brightness(0.9);">
+                <h3>Северная Америка</h3>
+                <p>Франклиния алатамаха</p>
+            </div>
+            <!-- Африка -->
+            <div class="region-card" data-plant="african_tree">
+                <img src="africa.png" alt="Африка" class="region-image">
+                <h3>Африка</h3>
+                <p>Энцефаляртос Вуда</p>
+            </div>
+            <!-- Австралия -->
+            <div class="region-card" data-plant="australian_orchid">
+                <img src="australia.png" alt="Австралия" class="region-image">
+                <h3>Австралия</h3>
+                <p>Ризантелла Гарднера</p>
+            </div>
+        </div>
+
+        <!-- Панель для отображения информации о растении -->
+        <div id="plantInfo" class="info-panel">
+            <h3>🌿 Нажмите на любой континент</h3>
+            <p>Узнайте об исчезнувшем растении, которое росло там.</p>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-col">
+                <div class="footer-logo">🌱 Красная книга растений</div>
+                <p>Проект по сохранению памяти об исчезнувших видах флоры</p>
+            </div>
+            <div class="footer-col">
+                <h4>Разделы</h4>
+                <ul>
+                    <li><a href="main.html">Главная</a></li>
+                    <li><a href="map.html">Карта</a></li>
+                    <li><a href="catalog.html">Каталог</a></li>
+                    <li><a href="request.html">Заявка</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Контакты</h4>
+                <p>email: redbook@plants.org</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Красная книга растений | Все права защищены
+        </div>
+    </footer>
+
+    <script>
+        // Данные о растениях
+        const plantData = {
+            franklinia: {
+                name: "Франклиния алатамаха",
+                desc: "Дерево, найденное в 1765 году в долине реки Алатамаха (Джорджия, США). Исчезло в дикой природе к началу XIX века. Сохранилось только в культуре.",
+                img: "franklinia_small.jpg"
+            },
+            african_tree: {
+                name: "Энцефаляртос Вуда",
+                desc: "Один из редчайших саговников. В дикой природе обнаружен только один мужской экземпляр в ЮАР. Размножается искусственно.",
+                img: "woods_cycad.jpg"
+            },
+            australian_orchid: {
+                name: "Ризантелла Гарднера",
+                desc: "Подземная орхидея, цветущая под землёй. Найдена в Западной Австралии в 1928 году, с тех пор не наблюдалась. Считается исчезнувшей.",
+                img: "underground_orchid.jpg"
+            }
+        };
+
+        // Функция обновления панели информации
+        function updateInfo(plantKey) {
+            const data = plantData[plantKey];
+            const panel = document.getElementById('plantInfo');
+            if (data) {
+                panel.innerHTML = `
+                    <h3>🌿 ${data.name}</h3>
+                    <img src="${data.img}" alt="${data.name}" class="plant-img" onerror="this.src='https://via.placeholder.com/100?text=Фото+нет'">
+                    <p>${data.desc}</p>
+                    <a href="catalog.html" class="btn-detail" style="display:inline-block; margin-top:0.8rem; background:#c26a42; color:#0a140a; padding:0.5rem 1rem; border-radius:30px; text-decoration:none;">Подробнее в каталоге →</a>
+                `;
+                panel.classList.remove('visible');
+                void panel.offsetWidth; // перезапуск анимации
+                panel.classList.add('visible');
+            } else {
+                panel.innerHTML = `<h3>🌿 Нажмите на любой континент</h3><p>Узнайте об исчезнувшем растении, которое росло там.</p>`;
+            }
+        }
+
+        // Назначаем обработчики на карточки с континентами
+        const regionCards = document.querySelectorAll('.region-card');
+        regionCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const plantId = card.getAttribute('data-plant');
+                if (plantId) updateInfo(plantId);
+            });
+        });
+    </script>
+</body>
+</html>
